@@ -11,6 +11,7 @@ Primera distribución privada independiente (Release firmado) de **TotalAnime Mo
 ### TotalAnime Mobile (Android)
 
 #### Novedades principales
+
 - **Autenticación y multi-perfil:** inicio de sesión, registro, recuperación de contraseña, verificación de correo y selector/editor de perfiles con galería de avatares y aislamiento estricto de datos por perfil.
 - **Inicio cinematográfico:** carrusel Hero con portadas verticales, efecto *Ken Burns*, transición por fundido cruzado, CTA inteligente (*Continuar viendo* / *Ver ahora*), episodios recientes, recomendaciones personalizadas y rankings.
 - **Explorar y Simulcast:** directorio en cuadrícula de 3 columnas con búsqueda en tiempo real, filtros combinados y agenda semanal de emisiones.
@@ -21,6 +22,7 @@ Primera distribución privada independiente (Release firmado) de **TotalAnime Mo
 - **Notificaciones Push (FCM HTTP v1):** recepción de avisos por nuevos episodios de series en *Mi lista*, centro de actividad unificado y pantalla de preferencias en **Perfil → Preferencias → Notificaciones**.
 
 #### Datos de compilación y verificación
+
 - **Paquete:** `com.bycesardev.totalanime` (`versionCode: 2`)
 - **Archivo:** `TotalAnime-v0.1.0-preview.1.apk` (`114,615,212` bytes)
 - **SHA-256:** `6AC288ACAB6F43022CE526954F5142284663354A037C9376C01B87D2D5903047`
