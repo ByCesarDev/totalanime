@@ -1,88 +1,131 @@
+<div align="center">
+
 # TotalAnime
 
-Ecosistema multiplataforma independiente de descubrimiento, organización y seguimiento de anime para **Web** y **Android** (`TotalAnime Mobile v0.1.0-preview.1`), respaldado por una arquitectura centralizada de API, workers de ingesta y base de datos PostgreSQL con Row Level Security.
+### Tu mundo anime en **Web** y **Android**, sincronizado en tiempo real.
 
-> Este repositorio es únicamente de presentación pública, documentación de arquitectura, historial técnico y referencias legales. **No contiene código fuente**, claves privadas ni binarios distribuibles.
+Explora cientos de series, sigue tus estrenos de temporada, personaliza tus subtítulos, descarga episodios para ver sin conexión y recibe avisos al instante cuando salga un nuevo capítulo.
 
----
+<p>
+  <a href="https://totalanime.net">
+    <img src="https://img.shields.io/badge/Explorar_en_Web-totalanime.net-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Explorar en Web" />
+  </a>
+  <a href="https://github.com/ByCesarDev/totalanime/releases/tag/v0.1.0-preview.1">
+    <img src="https://img.shields.io/badge/Descargar_APK-v0.1.0--preview.1-7C3AED?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK Android" />
+  </a>
+</p>
 
-## Resumen del ecosistema (428 commits totales)
+<p>
+  <img src="https://img.shields.io/badge/Plataformas-Web_%26_Android-1E293B?style=flat-square" alt="Plataformas" />
+  <img src="https://img.shields.io/badge/Android-7.0%2B_(API_24)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 7.0+" />
+  <img src="https://img.shields.io/badge/Estado-Web_Activa_%7C_Mobile_Preview-6366F1?style=flat-square" alt="Estado" />
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/Licencia-Propietaria-0F172A?style=flat-square" alt="Licencia" />
+  </a>
+</p>
 
-| Componente | Repositorio privado | Commits | Periodo de desarrollo | Estado actual |
-| --- | --- | --- | --- | --- |
-| **Plataforma Central (Supabase + API/Workers + Web + Staff)** | `ByCesarDev/ta-project` | `305` | `2026-09-05` – `2026-12-03` | Producción (`totalanime.net` & Render API) |
-| **Aplicación Móvil (Expo SDK 58 / React Native / Android)** | `ByCesarDev/ta-mobile` | `123` | `2026-11-29` – `2026-12-03` | `v0.1.0-preview.1` (`versionCode: 2`, APK Release firmado) |
+[Ir a la Web](https://totalanime.net) · [Descargar Android Preview](https://github.com/ByCesarDev/totalanime/releases/tag/v0.1.0-preview.1) · [Changelog](./CHANGELOG.md) · [Preguntas frecuentes](https://totalanime.net/faq) · [Soporte](https://totalanime.net/contact)
 
----
-
-## Arquitectura general
-
-- **Base de datos y Auth (Supabase / PostgreSQL):** autenticación GoTrue, aislamiento estricto mediante Row Level Security (RLS), perfiles múltiples por cuenta (`viewer_profiles`), series/temporadas/entregas (`series`, `series_seasons`, `series_entries`), historial, favoritos, comentarios, reacciones, agenda de emisión y tokens/preferencias push.
-- **Backend API & Workers (Node.js / TypeScript / Express):** endpoints REST autenticados por JWT y `x-viewer-profile-id`, extracción y validación de streams HLS/MP4, protección SSRF a nivel de socket, control de concurrencia optimista (OCC), generación automática de miniaturas, monitor de emisiones (`airingMonitor`), worker de scraping con *heartbeat fencing* y despacho de notificaciones push (Web Push VAPID para staff y FCM HTTP v1 / Expo Push para usuarios).
-- **Cliente Web (`totalanime.net`):** React 19, Vite, Tailwind CSS y TanStack Query con carrusel Hero (Ken Burns + crossfade), catálogo, simulcast, reproductor personalizado con ABR, subtítulos personalizables y sincronización aislada por perfil.
-- **Cliente Móvil (`TotalAnime Mobile`):** Expo SDK 58, React Native (New Architecture + Hermes), Expo Router, `expo-video`, Reanimated, `FlashList v2`, servicio nativo Android en Kotlin para descargas en segundo plano (`ForegroundService`) y Firebase Cloud Messaging (FCM HTTP v1).
-
----
-
-## Evolución técnica por plataforma
-
-### 1. Plataforma Central (`ta-project` — 305 commits: `fe7e529` → `37b7b0a`)
-
-1. **Base de datos, RLS, Storage y ETL (`2026-09-05`):**
-   - Esquema inicial, políticas RLS, permisos explícitos de `service_role`, pruebas automáticas con `pgTAP` y migración ETL idempotente desde datos legacy (484 episodios iniciales, mapeo de usuarios y flujo de recuperación de contraseña).
-2. **Backend API, Workers y Seguridad (`2026-09-05` – `2026-11-29`):**
-   - Integración con AniList, recuperación de *zombie jobs* con *fencing*, protección SSRF, proxy anti-hotlink, motor modular multi-proveedor, inspección de manifiestos HLS y endurecimiento con bloqueos OCC en PostgreSQL.
-3. **Panel Staff / Admin (`2026-09-05` – `2026-12-02`):**
-   - Dashboard en React 19 con RBAC de Supabase, modal *master-detail* de fuentes multimedia, consola interactiva de logs, gestor de Cloudflare clearance, scraper CLI local con importación JSON y alertas Web Push (VAPID) de emisión.
-4. **Cliente Web y Reproductor (`2026-09-05` – `2026-12-03`):**
-   - Reproductor `TotalAnimePlayer` con unificación de niveles HLS y fuentes de base de datos, subtítulos personalizables, reacciones, comentarios, modos cuadrícula/lista en detalle de serie, vista `Seguir viendo` aislada por perfil y endpoints de notificaciones push para espectadores (`b6a32a6`, `37b7b0a`).
+</div>
 
 ---
 
-### 2. Aplicación Móvil (`ta-mobile` — 123 commits: `9f9aab7` → `218c53c`)
+## ¿Qué es TotalAnime?
 
-1. **Fundación, Auth 2.0 y Perfiles (`9f9aab7` → `98bd388`):**
-   - Auditoría y configuración de Expo SDK 58, sistema de diseño 2.0 (`Outfit` + `Inter`, paleta índigo/violeta oscura), onboarding cinemático con Reanimated (`v2`), flujos de Login/Registro/Recuperación/Verificación con `RouteGuard` aislado y gestión multiperfil con galería de avatares virtualizada en `FlashList v2`.
-2. **Plan Maestro UI/UX 2.0 — Inicio, Explorar, Ficha y Simulcast (`93c6f16` → `afad03a`):**
-   - Barra de navegación `MainTabBar`, telemetría `[PerfHome]`, carrusel Hero con portadas verticales, zoom Ken Burns y crossfade sin parpadeo de sombras, Directorio en cuadrícula adaptable de 3 columnas con búsqueda debounced y filtros, Ficha de anime con estados de emisión y agenda semanal Simulcast.
-3. **Reproductor Nativo, Biblioteca y Subtítulos (`3fd782e` → `86a9d19`):**
-   - Reproductor `expo-video` vertical y pantalla completa horizontal, Picture-in-Picture, controles táctiles, selector de calidad/audio/velocidad/ajuste de imagen, siguiente episodio, reacciones, comentarios por perfil y **personalización de subtítulos en tiempo real** (`Outfit-Bold`, tamaño Chico/Normal/Grande, color Blanco/Amarillo/Celeste, Sombra Negra con contorno nítido o Caja Oscura, con vista previa en vivo).
-4. **Descargas Offline V2 y Servicio Nativo Android (`858f9b4` → `0a02326`):**
-   - `DownloadManagerV2` persistente con máquina de estados, soporte MP4 (resume por `Range`) y HLS (master/media playlists, `.ts`, renovación de tokens 403 y subtítulos no fatales), política estricta Wi-Fi, agrupación por serie y temporada con orden numérico natural, arranque directo en `/downloads` sin conexión y `TotalAnimeDownloadService` nativo en Kotlin (`ForegroundService` `dataSync` con notificación persistente, logo `TA`, velocidad en `MB/s` y acciones *Pausar* / *Cancelar*).
-5. **Notificaciones Push FCM y Release `v0.1.0-preview.1` (`a97c15e` → `218c53c`):**
-   - Integración de `expo-notifications` con FCM HTTP v1 directo (`getDevicePushTokenAsync`), canales Android dedicados, pantalla de preferencias en **Perfil → Preferencias → Notificaciones**, firma Release con keystore propia, R8 + Hermes habilitados y tag `v0.1.0-preview.1` (`tsc`: 0 errores, Jest: `51/51` suites / `339/339` tests, `expo-doctor`: `20/20`).
+**TotalAnime** es una plataforma diseñada para descubrir, organizar y disfrutar anime sin fricciones desde cualquier pantalla. Cuenta con una experiencia completa en navegador (**[totalanime.net](https://totalanime.net)**) y una aplicación nativa para Android (**TotalAnime Mobile**), compartiendo cuenta, perfiles independientes, Mi lista e historial de reproducción.
+
+> Este repositorio funciona como punto oficial de presentación, documentación pública y distribución de versiones Preview de **TotalAnime**. No incluye código fuente privado.
 
 ---
 
-## Información legal y enlaces oficiales
+## Experiencia Web — [totalanime.net](https://totalanime.net)
 
-TotalAnime es un proyecto de software independiente que organiza metadatos y fichas de anime; no está afiliado, patrocinado ni respaldado oficialmente por estudios de animación o distribuidores, y no aloja ni reclama propiedad sobre obras audiovisuales de terceros.
+Diseñada para pantalla grande y escritorio con navegación instantánea y reproducción adaptativa:
 
-| Sección | Enlace oficial |
+- **Inicio cinematográfico:** carrusel destacado con efecto *Ken Burns* y transición por fundido cruzado, fila inteligente de **Seguir viendo** aislada por perfil, recomendaciones personalizadas, estrenos recientes y tendencias.
+- **Catálogo y búsqueda avanzada:** explora el directorio completo con filtros por género, estado, año y ordenamiento, además de vista detallada en cuadrícula o lista por temporadas.
+- **Reproductor Web avanzado (`TotalAnimePlayer`):**
+  - Selección unificada de calidades y adaptación automática (ABR), cambio de idioma de audio (SUB / DUB) y control de velocidad.
+  - **Personalización de subtítulos en vivo:** tamaño (*Chico*, *Normal*, *Grande*), color (*Blanco*, *Amarillo*, *Celeste*) y estilo (*Sombra Negra* con contorno nítido o *Caja Oscura*).
+  - Barra de reacciones, comentarios por perfil y tarjeta directa de **Siguiente episodio**.
+- **Agenda Simulcast:** calendario semanal de emisiones con cuenta regresiva para próximos estrenos.
+- **Multi-perfil real:** cada persona en la cuenta tiene su propio historial, progreso exacto, Mi lista y avatar personalizado sin mezclarse con otros perfiles.
+
+> **[Abrir TotalAnime Web ahora →](https://totalanime.net)**
+
+---
+
+## TotalAnime Mobile (Android) — `v0.1.0-preview.1`
+
+Construida nativamente para ofrecer fluidez de 60 fps, gestos cómodos y consumo real sin conexión:
+
+- **Onboarding e identidad 2.0:** bienvenida animada, autenticación segura y selector/editor de perfiles con galería de avatares.
+- **Inicio y Directorio móvil:**
+  - Carrusel Hero con portadas verticales optimizadas, *Ken Burns* y fundido cruzado suave.
+  - Botón inteligente **Continuar viendo** / **Ver ahora** que abre directamente el episodio en el segundo exacto donde lo dejaste.
+  - Cuadrícula adaptable de 3 columnas, búsqueda instantánea y acceso directo a la agenda **Simulcast**.
+- **Reproductor nativo vertical y horizontal:**
+  - Controles táctiles con bloqueo de pantalla, doble toque para adelantar/retroceder 10 s, modo **Picture-in-Picture** y ajuste de imagen (*Original* / *Rellenar*).
+  - Misma **personalización de subtítulos** que en Web (`Outfit-Bold`, tamaño, color y Sombra Negra / Caja Oscura) con vista previa en vivo, tanto en streaming como en episodios descargados.
+  - Comentarios y reacciones integrados en *BottomSheet* sin salir del episodio.
+- **Descargas Offline reales en segundo plano:**
+  - Descarga episodios eligiendo calidad, audio y subtítulos, o aplica tus preferencias por defecto.
+  - **Servicio nativo Android en segundo plano:** las descargas continúan aunque minimices la app o apagues la pantalla, con una **notificación persistente** que muestra progreso, velocidad (`MB/s`) y botones **Pausar** / **Cancelar**.
+  - Biblioteca organizada por **Serie → Temporada → Episodios** y apertura automática en **Descargas** si abres la app sin internet.
+- **Notificaciones Push nativas (FCM):**
+  - Avisos en tiempo real cuando sale un nuevo episodio de una serie en tu **Mi lista**, además de alertas de descargas completadas o con error.
+  - Centro de actividad unificado y pantalla dedicada en **Perfil → Preferencias → Notificaciones** para elegir exactamente qué avisos recibir.
+
+---
+
+## Descargar TotalAnime Mobile (`v0.1.0-preview.1`)
+
+| Detalle de la Preview | Valor |
+| --- | --- |
+| **Versión** | `0.1.0-preview.1` (`versionCode: 2`) |
+| **Plataforma** | Android `7.0+` (API 24+) |
+| **Paquete** | `com.bycesardev.totalanime` |
+| **Tamaño del APK** | `109.3 MB` (`114,615,212` bytes) |
+| **SHA-256** | `6AC288ACAB6F43022CE526954F5142284663354A037C9376C01B87D2D5903047` |
+
+### Cómo instalar la Preview en Android
+
+1. Descarga **`TotalAnime-v0.1.0-preview.1.apk`** desde la sección **[Releases](https://github.com/ByCesarDev/totalanime/releases/tag/v0.1.0-preview.1)**.
+2. Abre el archivo en tu teléfono y permite la instalación desde orígenes desconocidos si Android lo solicita.
+3. Si instalaste previamente una *Development Build* (Debug), desinstálala antes de instalar esta versión Release firmada. Tus datos sincronizados (cuenta, perfiles, Mi lista e historial) se conservan en el servidor.
+
+> **[Ir a la Release v0.1.0-preview.1 y descargar el APK →](https://github.com/ByCesarDev/totalanime/releases/tag/v0.1.0-preview.1)**
+
+Consulta el historial completo de novedades en **[CHANGELOG.md](./CHANGELOG.md)**.
+
+---
+
+## Documentación legal y soporte
+
+TotalAnime es un proyecto independiente y no está afiliado, patrocinado ni respaldado oficialmente por estudios de animación o distribuidores.
+
+| Recurso | Enlace oficial |
 | --- | --- |
 | Acerca de TotalAnime | https://totalanime.net/about |
 | Términos de servicio | https://totalanime.net/terms |
 | Política de privacidad | https://totalanime.net/privacy |
 | Política de derechos de autor | https://totalanime.net/copyright |
-| Procedimiento de reclamaciones y retirada de contenido (DMCA) | https://totalanime.net/dmca |
+| Reclamaciones y retirada de contenido (DMCA) | https://totalanime.net/dmca |
 | Preguntas frecuentes (FAQ) | https://totalanime.net/faq |
 | Contacto y soporte | https://totalanime.net/contact |
 
----
-
-## Canales oficiales de contacto
+### Canales de contacto
 
 - **Consultas generales:** `contacto@totalanime.net`
-- **Soporte técnico y reportes de fallos:** `soporte@totalanime.net`
+- **Soporte técnico y reportes de errores:** `soporte@totalanime.net`
 - **Derechos de autor y DMCA:** `dmca@totalanime.net`
 - **Privacidad y datos personales (ARCO / GDPR):** `privacidad@totalanime.net`
 - **Legal y términos:** `legal@totalanime.net`
 
 ---
 
-## Documentos del repositorio
+<div align="center">
 
-- [LICENSE](./LICENSE)
-- [SECURITY.md](./SECURITY.md)
-- [CONTRIBUTING.md](./CONTRIBUTING.md)
-- [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+[LICENSE](./LICENSE) · [SECURITY](./SECURITY.md) · [CONTRIBUTING](./CONTRIBUTING.md) · [CODE OF CONDUCT](./CODE_OF_CONDUCT.md)
+
+</div>
