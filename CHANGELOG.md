@@ -4,6 +4,31 @@ Registro de lanzamientos públicos y hitos principales de **TotalAnime Mobile** 
 
 ---
 
+## [v0.1.0-3.12.26] — 2026-12-03
+
+Actualización de estabilidad, arranque sin conexión y permisos iniciales para **TotalAnime Mobile** (`v0.1.0-3.12.26`).
+
+### TotalAnime Mobile (Android)
+
+#### Novedades principales
+
+- **Entrada directa a Descargas sin Internet:** al abrir la aplicación en modo avión o sin Wi-Fi/datos con una sesión verificada previamente, entras directamente a tu biblioteca de **Descargas** para reproducir tus episodios guardados sin quedar bloqueado cargando perfiles.
+- **Cambio de perfil sin conexión:** conservación local segura de los perfiles de tu cuenta para alternar entre ellos y consultar las descargas de cada uno incluso sin Internet.
+- **Estado offline y reconexión fluida:** aviso discreto cuando estás sin conexión, acceso directo para volver a Inicio al recuperar la red y reproducción local continua sin cortes si vuelve Internet durante un episodio.
+- **Mensajes claros sin conexión:** pantalla informativa dedicada cuando no hay una sesión o caché local válida al abrir sin Internet.
+- **Inicio de sesión más estable en Android:** corrección del cierre intermitente tras iniciar sesión durante la transición entre autenticación, perfiles e Inicio.
+- **Permisos desde el primer arranque:** solicitud automática del permiso de notificaciones al iniciar por primera vez para avisos de descargas y estrenos.
+
+#### Datos de compilación y verificación
+
+- **Paquete:** `com.bycesardev.totalanime` (`versionCode: 3`)
+- **Versión:** `0.1.0-3.12.26`
+- **Archivo:** `TotalAnime-v0.1.0-3.12.26.apk` (`114,669,060` bytes)
+- **SHA-256:** `199F0136462150D5097C50EBC41D24E23AFC07A398CD738FEA76DFE38092FF90`
+- **Verificación automática:** TypeScript `0` errores, Jest `54/54` suites (`352/352` tests), `expo-doctor` `20/20`.
+
+---
+
 ## [v0.1.0-preview.1] — 2026-12-03
 
 Primera distribución privada independiente (Release firmado) de **TotalAnime Mobile** para Android, sincronizada con **TotalAnime Web**.
