@@ -42,7 +42,7 @@ La aplicación móvil cuenta con una interfaz propia, navegación táctil, perfi
 | **Inicio y Explorar** — Una interfaz visual con recomendaciones, búsqueda y filtros. | **Biblioteca personal** — Mi lista, historial y progreso de reproducción. |
 | **Personalización** — Tamaño, color y fondo de subtítulos, con vista previa. | **Actividad** — Centro de notificaciones y preferencias de avisos. |
 
-> La primera Preview se encuentra en preparación para su distribución. Las funciones experimentales están sujetas a validación.
+> TotalAnime Mobile se encuentra en fase Preview. Las funciones experimentales están sujetas a validación.
 
 ---
 
@@ -61,9 +61,9 @@ El objetivo de TotalAnime es mantener una identidad coherente entre plataformas 
 
 <div align="center">
 
-### Android · v0.1.0-3.12.26
+### Android · v0.1.1-4.12.26
 
-Compilación actual de TotalAnime Mobile (3 de diciembre de 2026).
+Compilación preparada de TotalAnime Mobile (4 de diciembre de 2026, Build 4). El APK está pendiente de publicación; las versiones anteriores permanecen en Lanzamientos.
 
 [![Preview](https://img.shields.io/badge/Canal-Preview-6366F1?style=flat-square)](https://github.com/ByCesarDev/totalanime/releases)
 [![Android](https://img.shields.io/badge/Plataforma-Android-1E293B?style=flat-square)](https://github.com/ByCesarDev/totalanime/releases)

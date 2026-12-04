@@ -4,6 +4,31 @@ Registro de lanzamientos públicos y hitos principales de **TotalAnime Mobile** 
 
 ---
 
+## [v0.1.1-4.12.26] — 2026-12-04
+
+Actualización de continuidad de series en TotalAnime Mobile para Android (Preview).
+
+### Novedades y correcciones
+
+- **Seguir viendo:** al completar un episodio, aparece el siguiente episodio disponible, incluso si todavía no se ha iniciado.
+- **Continuidad entre temporadas:** la selección respeta el orden de temporadas y entregas; no duplica tarjetas de una misma serie.
+- **Disponibilidad real:** los episodios pendientes o programados no se ofrecen como reproducibles. Las series completadas desaparecen de Seguir viendo.
+- **Progreso e historial:** se conserva la reanudación desde 1 segundo y la visibilidad de episodios parciales desde 5 segundos; las sugerencias del siguiente episodio no crean historial ficticio.
+- **Inicio y perfiles:** el botón Continuar viendo del Hero mantiene coherencia con la biblioteca; se respeta el aislamiento por perfil y la eliminación de historial.
+- **Rendimiento:** resolución agrupada del historial y catálogo, sin consultas individuales por cada tarjeta.
+
+### Datos de compilación
+
+- Versión: `0.1.1-4.12.26` · Build 4.
+- Paquete: `com.bycesardev.totalanime`.
+- Archivo: `TotalAnime-0.1.1-4.12.26-release.apk` (114.681.532 bytes).
+- SHA-256: `a41a81fe561c64161985665b0539801c0fe59d111a6b362a7fff6461fff8061e`.
+- Compilación Release correcta; firma compatible con el Build 3 según el registro de verificación.
+- Verificación reportada: TypeScript sin errores, Jest 55/55 suites (359/359 pruebas), Expo Doctor 20/20.
+- Publicación del APK y validación física de actualización pendientes.
+
+---
+
 ## [v0.1.0-3.12.26] — 2026-12-03
 
 Actualización de estabilidad, arranque sin conexión y permisos iniciales para **TotalAnime Mobile** (`v0.1.0-3.12.26`).
