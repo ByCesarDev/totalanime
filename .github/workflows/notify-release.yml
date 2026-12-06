@@ -1,0 +1,47 @@
+name: Notify TotalAnime API on Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: ${{ !github.event.release.prerelease && !github.event.release.draft }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Notify TotalAnime API
+        env:
+          API_URL: ${{ secrets.TA_API_URL }}
+          API_SECRET: ${{ secrets.TA_RELEASE_SECRET }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ -z "$API_URL" ] || [ -z "$API_SECRET" ]; then
+            echo "Missing TA_API_URL or TA_RELEASE_SECRET secret."
+            exit 1
+          fi
+
+          BASE_URL="${API_URL%/}"
+          PAYLOAD=$(jq -n \
+            --arg repository "$REPOSITORY" \
+            --arg tag "$RELEASE_TAG" \
+            '{
+              repository: $repository,
+              tag: $tag,
+              platform: "android",
+              channel: "production"
+            }')
+
+          curl --fail-with-body \
+            --retry 5 \
+            --retry-all-errors \
+            --connect-timeout 15 \
+            --max-time 60 \
+            -X POST "$BASE_URL/api/v1/app/updates/sync" \
+            -H "Authorization: Bearer $API_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD"
