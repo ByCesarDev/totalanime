@@ -4,6 +4,27 @@ Registro de lanzamientos públicos y hitos principales de **TotalAnime Mobile** 
 
 ---
 
+## [v0.1.3.1-9.12.26] — 2026-12-09
+
+Actualización de paridad entre plataformas, ventana de 24h para «Nuevo episodio» y sincronización automática de Inicio para **TotalAnime Mobile** (`v0.1.3.1-9.12.26`).
+
+### Novedades y correcciones
+
+- **Continuidad entre temporadas en Seguir viendo:** corregida la lectura de temporadas (`series_seasons`) y unificado el consumo con el endpoint centralizado de la Web para mostrar el siguiente episodio disponible al terminar una temporada.
+- **Ventana real de 24 horas para «Nuevo episodio»:** la etiqueta **«Nuevo episodio»** ahora se calcula estrictamente con la primera fecha de publicación (`published_at`) y expira automáticamente tras 24 horas aunque Inicio permanezca abierto, conservando la tarjeta del siguiente episodio pendiente.
+- **Sincronización en vivo de Inicio:** **Últimos episodios**, **Seguir viendo**, el carrusel destacado y **Simulcast** se actualizan automáticamente mediante eventos en tiempo real al publicarse episodios nuevos, al recuperar la conexión o al regresar a primer plano.
+
+### Datos de compilación y verificación
+
+- Versión: `0.1.3.1-9.12.26` · Build 8.
+- Paquete: `com.bycesardev.totalanime`.
+- Archivo: `TotalAnime-v0.1.3.1-9.12.26.apk` (`115,196,180` bytes).
+- SHA-256: `42d6290c21788077ce2f0181d238b3e679a04c3a3b5ff5905620fddf8f7a9bbf`.
+- Firma digital: Release verificada (`fa0369de2335245cfad2c1dd590498c1a05aabb21fd7fedca0af614258c85797`).
+- Verificación ejecutada: TypeScript `0` errores, `check:i18n` `0` errores (3 locales x 18 namespaces), Jest `66/66` suites (`418/418` tests aprobados).
+
+---
+
 ## [v0.1.3-9.12.26] — 2026-12-09
 
 Actualización de estabilidad de autenticación y soporte multidispositivo para **TotalAnime Mobile** (`v0.1.3-9.12.26`).
