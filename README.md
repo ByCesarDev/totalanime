@@ -61,9 +61,9 @@ El objetivo de TotalAnime es mantener una identidad coherente entre plataformas 
 
 <div align="center">
 
-### Android · v0.1.1-4.12.26
+### Android · v0.1.3-9.12.26
 
-Compilación preparada de TotalAnime Mobile (4 de diciembre de 2026, Build 4). El APK está pendiente de publicación; las versiones anteriores permanecen en Lanzamientos.
+Actualización de estabilidad de sesiones y soporte multidispositivo para TotalAnime Mobile (9 de diciembre de 2026, Build 7). Consúltala junto a las versiones anteriores en Lanzamientos.
 
 [![Preview](https://img.shields.io/badge/Canal-Preview-6366F1?style=flat-square)](https://github.com/ByCesarDev/totalanime/releases)
 [![Android](https://img.shields.io/badge/Plataforma-Android-1E293B?style=flat-square)](https://github.com/ByCesarDev/totalanime/releases)

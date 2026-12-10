@@ -4,6 +4,47 @@ Registro de lanzamientos públicos y hitos principales de **TotalAnime Mobile** 
 
 ---
 
+## [v0.1.3-9.12.26] — 2026-12-09
+
+Actualización de estabilidad de autenticación y soporte multidispositivo para **TotalAnime Mobile** (`v0.1.3-9.12.26`).
+
+### Novedades y correcciones
+
+- **Persistencia segura fragmentada:** almacenamiento dividido de la sesión para evitar pérdidas al cerrar la aplicación o reiniciar el teléfono dentro del límite de SecureStore.
+- **Renovación automática por ciclo de vida (`AppState`):** reanuda automáticamente la actualización de acceso al regresar a TotalAnime Mobile desde segundo plano.
+- **Coordinación de refresco (`refreshSessionSingleFlight`):** evita condiciones de carrera entre peticiones concurrentes y conserva la sesión ante caídas temporales de red sin cerrar la cuenta por error.
+- **Cierre de sesión independiente (`scope: 'local'`):** cerrar sesión en TotalAnime Mobile desconecta únicamente ese dispositivo sin afectar tu sesión en TotalAnime Web u otros equipos.
+
+### Datos de compilación y verificación
+
+- Versión: `0.1.3-9.12.26` · Build 7.
+- Paquete: `com.bycesardev.totalanime`.
+- Archivo: `TotalAnime-v0.1.3-9.12.26.apk` (`115,166,568` bytes).
+- SHA-256: `a781891367235874414446b15517b703f01ba9e142f88969dbe6baf7dd65c9bb`.
+- Firma digital: Release verificada (`fa0369de2335245cfad2c1dd590498c1a05aabb21fd7fedca0af614258c85797`).
+- Verificación ejecutada: TypeScript `0` errores, `check:i18n` `0` errores (3 locales × 18 namespaces), Jest `64/64` suites (`402/402` tests aprobados).
+
+---
+
+## [v0.1.2-6.12.26] — 2026-12-06
+
+Actualización de internacionalización, recuperación de reproducción y actualizaciones OTA integradas en **TotalAnime Mobile** (`v0.1.2-6.12.26`).
+
+### Novedades y correcciones
+
+- **Internacionalización completa:** soporte en **Español**, **English** y **Português** desde una compilación universal con detección del sistema y selector manual en Configuración.
+- **Recuperación automática al reproducir:** renovación automática autenticada cuando una fuente o enlace de video expira durante la reproducción, conservando progreso, audio y subtítulos.
+- **Actualizaciones integradas (OTA):** detección automática, descarga interna con progreso en tiempo real y verificación criptográfica previa (SHA-256, firma digital, `versionCode` y espacio) antes del instalador de Android.
+
+### Datos de compilación
+
+- Versión: `0.1.2-6.12.26` · Build 6.
+- Paquete: `com.bycesardev.totalanime`.
+- Archivo: `TotalAnime-v0.1.2-6.12.26.apk` (`115,160,972` bytes).
+- SHA-256: `67685ad01d7d9ce2d4d6eb448ad4e1a804e8d2d37744de2c608407fd8a63a41e`.
+
+---
+
 ## [v0.1.1-4.12.26] — 2026-12-04
 
 Actualización de continuidad de series en TotalAnime Mobile para Android (Preview).
