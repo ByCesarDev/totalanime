@@ -4,6 +4,27 @@ Registro de lanzamientos públicos y hitos principales de **TotalAnime Mobile** 
 
 ---
 
+## [v0.1.3-10.12.26] — 2026-12-10
+
+Actualización de contabilización por reproducción efectiva (15 s) y cola offline persistente para **TotalAnime Mobile** (`v0.1.3-10.12.26`).
+
+### Novedades y correcciones
+
+- **Visualizaciones por reproducción efectiva:** entrar a la ficha de una serie ya no suma vistas artificiales; solo se contabiliza tras reproducir al menos **15 segundos efectivos** reales, con deduplicación compartida cada 24 horas entre Web y Mobile.
+- **Cola offline resistente y sin límite de 200:** los episodios reproducidos sin internet se guardan en almacenamiento seguro con control de concurrencia (mutex) y se sincronizan automáticamente por lotes hasta vaciar la cola al recuperar conexión, cambiar de red o volver a abrir la app.
+- **Integridad de sesión y origen:** si cambias de cuenta o perfil se detienen envíos pendientes de la identidad anterior y cada evento conserva su modalidad (`online`/`offline`) y fecha real (`occurredAt`).
+
+### Datos de compilación y verificación
+
+- Versión: `0.1.3-10.12.26` · Build 9.
+- Paquete: `com.bycesardev.totalanime`.
+- Archivo: `TotalAnime-v0.1.3-10.12.26.apk` (`115,216,184` bytes).
+- SHA-256: `06838ba6029c694195a326cd5250a7b649aed902135e929e9cb50a08d5801f35`.
+- Firma digital: Release verificada (`fa0369de2335245cfad2c1dd590498c1a05aabb21fd7fedca0af614258c85797`).
+- Verificación ejecutada: TypeScript `0` errores, `check:i18n` `0` errores (3 locales × 18 namespaces), Jest `67/67` suites (`424/424` tests aprobados).
+
+---
+
 ## [v0.1.3.1-9.12.26] — 2026-12-09
 
 Actualización de paridad entre plataformas, ventana de 24h para «Nuevo episodio» y sincronización automática de Inicio para **TotalAnime Mobile** (`v0.1.3.1-9.12.26`).

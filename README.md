@@ -61,9 +61,9 @@ El objetivo de TotalAnime es mantener una identidad coherente entre plataformas 
 
 <div align="center">
 
-### Android · v0.1.3.1-9.12.26
+### Android · v0.1.3-10.12.26
 
-Paridad entre plataformas en Seguir viendo, ventana temporal de 24 horas para «Nuevo episodio» y sincronización en vivo de Inicio para TotalAnime Mobile (9 de diciembre de 2026, Build 8). Consúltala junto a las versiones anteriores en Lanzamientos.
+Contabilización real de visualizaciones tras 15 segundos efectivos, deduplicación compartida de 24 h y sincronización offline resistente sin pérdida de eventos para TotalAnime Mobile (10 de diciembre de 2026, Build 9). Consúltala junto a las versiones anteriores en Lanzamientos.
 
 [![Preview](https://img.shields.io/badge/Canal-Preview-6366F1?style=flat-square)](https://github.com/ByCesarDev/totalanime/releases)
 [![Android](https://img.shields.io/badge/Plataforma-Android-1E293B?style=flat-square)](https://github.com/ByCesarDev/totalanime/releases)
