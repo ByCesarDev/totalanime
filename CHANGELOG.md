@@ -4,6 +4,27 @@ Registro de lanzamientos públicos y hitos principales de **TotalAnime Mobile** 
 
 ---
 
+## [v0.1.4-12.12.26] — 2026-12-12
+
+Actualización de autenticación social (Google y Discord), 2FA TOTP nativo, Dispositivos de confianza y Centro de Seguridad para **TotalAnime Mobile** (`v0.1.4-12.12.26`).
+
+### Novedades y correcciones
+
+- **Inicio de sesión con Google y Discord (PKCE):** acceso rápido y vinculación o desvinculación segura de cuentas externas desde Configuración.
+- **2FA TOTP nativo y Dispositivos de confianza:** configuración guiada con QR local y autenticadores de respaldo, más opción para recordar dispositivos personales (`7`, `30`, `90` días o **Sin vencimiento**) conservando 2FA estricto (`AAL2`) para acciones sensibles.
+- **Centro de Seguridad completo y actualizaciones Markdown:** pantallas localizadas (ES / EN / PT) para sesiones activas, actividad de seguridad cronológica y recuperación de cuenta, además de notas de lanzamiento formateadas en Markdown dentro de las actualizaciones OTA.
+
+### Datos de compilación y verificación
+
+- Versión: `0.1.4-12.12.26` · Build 10.
+- Paquete: `com.bycesardev.totalanime`.
+- Archivo: `TotalAnime-v0.1.4-12.12.26.apk` (`115,463,936` bytes).
+- SHA-256: `750a82bdd6535701178266c2bf1aedf6dda64486bffe7a18b002031989909059`.
+- Firma digital: Release verificada (`fa0369de2335245cfad2c1dd590498c1a05aabb21fd7fedca0af614258c85797`).
+- Verificación ejecutada: TypeScript `0` errores, `check:i18n` `0` errores (3 locales × 18 namespaces), Jest `69/69` suites (`437/437` tests aprobados).
+
+---
+
 ## [v0.1.3-10.12.26] — 2026-12-10
 
 Actualización de contabilización por reproducción efectiva (15 s) y cola offline persistente para **TotalAnime Mobile** (`v0.1.3-10.12.26`).
