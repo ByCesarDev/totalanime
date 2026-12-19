@@ -61,9 +61,9 @@ El objetivo de TotalAnime es mantener una identidad coherente entre plataformas 
 
 <div align="center">
 
-### Android · v0.1.4-12.12.26
+### Android · v0.1.5-19.12.26
 
-Acceso con Google y Discord, autenticación 2FA TOTP nativa con Dispositivos de confianza, Centro de Seguridad completo y mejoras visuales de actualización para TotalAnime Mobile (12 de diciembre de 2026, Build 10). Consúltala junto a las versiones anteriores en Lanzamientos.
+Zona +18 independiente con identidad negro ciruela, pantalla dedicada `/settings/adult-zone`, PIN por perfil, aislamiento integral de catálogo/caché y mejoras en reproductor, subtítulos y comentarios para TotalAnime Mobile (19 de diciembre de 2026, Build 11). Consúltala junto a las versiones anteriores en Lanzamientos.
 
 [![Preview](https://img.shields.io/badge/Canal-Preview-6366F1?style=flat-square)](https://github.com/ByCesarDev/totalanime/releases)
 [![Android](https://img.shields.io/badge/Plataforma-Android-1E293B?style=flat-square)](https://github.com/ByCesarDev/totalanime/releases)

@@ -4,6 +4,28 @@ Registro de lanzamientos públicos y hitos principales de **TotalAnime Mobile** 
 
 ---
 
+## [v0.1.5-19.12.26] — 2026-12-19
+
+Actualización de **Zona +18 independiente**, aislamiento integral por perfil y mejoras en reproductor, subtítulos y comentarios para **TotalAnime Mobile** (`v0.1.5-19.12.26`).
+
+### Novedades y correcciones
+
+- **Zona +18 independiente con identidad negro ciruela:** nuevo entorno privado con botón escudo en Inicio, teclado PIN de 4 dígitos, transición animada sincronizada con la hidratación del catálogo y aislamiento total en Inicio, Explorar, Simulcast, Mi lista, Historial, Detalles y Reproducción.
+- **Pantalla dedicada en Ajustes (`/settings/adult-zone`):** configuración por perfil para confirmar la autodeclaración de mayoría de edad (`+18`), activar o desactivar la Zona +18 y crear, cambiar o recuperar el PIN de seguridad.
+- **Seguridad y aislamiento de datos:** token de desbloqueo efímero solo en memoria vinculado a la sesión JWT y al perfil activo, claves de caché separadas por zona y migración de lecturas sensibles a endpoints autorizados de la API.
+- **Reproductor, Subtítulos y Comentarios:** carga fiable de subtítulos externos VTT junto a pistas HLS, modal temático propio para opciones y eliminación de comentarios, spinner centrado adaptado al tema activo, ocultamiento de play/pause durante buffering y traducción completa en `ES / EN / PT`.
+
+### Datos de compilación y verificación
+
+- Versión: `0.1.5-19.12.26` · Build 11.
+- Paquete: `com.bycesardev.totalanime`.
+- Archivo: `TotalAnime-v0.1.5-19.12.26.apk` (`115,706,632` bytes).
+- SHA-256: `80f935af2b18f42105debe44f9975cdf0dc5c4aadb3fb86a7779fff38287f457`.
+- Firma digital: Release verificada (`fa0369de2335245cfad2c1dd590498c1a05aabb21fd7fedca0af614258c85797`).
+- Verificación ejecutada: TypeScript `0` errores, `check:i18n` `0` errores (3 locales × 18 namespaces), Jest `70/70` suites (`443/443` tests aprobados).
+
+---
+
 ## [v0.1.4-12.12.26] — 2026-12-12
 
 Actualización de autenticación social (Google y Discord), 2FA TOTP nativo, Dispositivos de confianza y Centro de Seguridad para **TotalAnime Mobile** (`v0.1.4-12.12.26`).
